@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Tajawal", "Cairo", system-ui, -apple-system, sans-serif;
+    --font-display: "Amiri", "Cormorant Garamond", "Tajawal", Georgia, serif;
+    --font-mono: "IBM Plex Mono", "Cairo", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    letter-spacing: 0;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+}
+
+.font-zh {
+  font-family: "Noto Serif SC", serif;
+}
+
+.font-display-luxury {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes jeFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes jeModalUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes jeDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes jeBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes jeSlideForward {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes jeSlideBackward {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-je-fade-up {
+  animation: jeFadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-je-slide-forward {
+  animation: jeSlideForward 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-je-slide-backward {
+  animation: jeSlideBackward 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-je-card {
+  animation: jeFadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-je-modal-up {
+  animation: jeModalUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-je-drawer-in {
+  animation: jeDrawerIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-je-backdrop {
+  animation: jeBackdropIn 0.22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-je-fade-up,
+  .animate-je-slide-forward,
+  .animate-je-slide-backward,
+  .animate-je-card,
+  .animate-je-modal-up,
+  .animate-je-drawer-in,
+  .animate-je-backdrop {
+    animation: none !important;
+  }
+}
+
+/* Print layout for Standard Recipe & Costing Sheet */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-sheet-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+  }
+
+  .print-sheet-card {
+    box-shadow: none !important;
+    border: 1px solid #94a3b8 !important;
+    break-inside: avoid;
+  }
+}
